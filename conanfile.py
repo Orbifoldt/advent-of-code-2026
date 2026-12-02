@@ -1,4 +1,3 @@
-
 from conan import ConanFile
 
 
@@ -8,6 +7,9 @@ class Aoc2026Cpp(ConanFile):
 
     settings = "os", "arch", "compiler", "build_type"
 
-    requires = "fmt/11.0.2"
-
     generators = "CMakeDeps", "CMakeToolchain"
+
+    def requirements(self):
+        self.requires("fmt/11.0.2")
+
+        self.test_requires("gtest/1.15.0")
