@@ -1,25 +1,31 @@
 
+#include <iostream>
 #include <print>
 #include <string>
-#include <vector>
 
-#include <fmt/format.h>
+#include "common/input.h"
+#include "day01/solve.h"
 
-int main()
+int main(int argc, char** argv)
 {
-    const std::string name = "C++23";
-
-    const std::vector<int> numbers{1, 2, 3, 4, 5};
-
-    std::println("Hello, {}!", name);
-
-    for (const auto number : numbers)
+    if (argc < 2)
     {
-        std::println("Number: {}", number);
+        std::println("Usage: {} {{{{DAY_NUMBER}}}}", argv[0]);
     }
+    int day_number = std::stoi(argv[1]);
+    std::println("Solution for day {}", day_number);
+    std::string input = read_input(day_number);
 
-    std::println("Formatted message: {}",
-                 fmt::format("Welcome to {}", name));
+    switch (day_number)
+    {
+    case 1:
+        std::cout << "Part 1: " << day01::part1(input) << '\n';
+        std::cout << "Part 2: " << day01::part2(input) << '\n';
+        break;
+    default:
+        std::cerr << "Day not implemented\n";
+        return 1;
+    }
 
     return 0;
 }

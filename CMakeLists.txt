@@ -13,18 +13,25 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(fmt CONFIG REQUIRED)
 find_package(GTest CONFIG REQUIRED)
 
+# Shared application library
+add_library(aoc2026_lib
+        src/common/input.cpp
+        src/day01/solve.cpp
+)
+
+target_include_directories(aoc2026_lib
+        PUBLIC
+        ${PROJECT_SOURCE_DIR}/src
+)
+
 # Main application
 add_executable(aoc2026_cpp
         src/main.cpp
 )
 
-target_include_directories(aoc2026_cpp
-        PRIVATE
-        ${PROJECT_SOURCE_DIR}/include
-)
-
 target_link_libraries(aoc2026_cpp
         PRIVATE
+        aoc2026_lib
         fmt::fmt
 )
 
@@ -33,15 +40,12 @@ enable_testing()
 
 add_executable(aoc2026_tests
         tests/test_main.cpp
-)
-
-target_include_directories(aoc2026_tests
-        PRIVATE
-        ${PROJECT_SOURCE_DIR}/include
+        tests/day01_tests.cpp
 )
 
 target_link_libraries(aoc2026_tests
         PRIVATE
+        aoc2026_lib
         GTest::gtest_main
 )
 
