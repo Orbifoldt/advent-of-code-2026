@@ -11,7 +11,7 @@
 
 namespace day04
 {
-    static bool matches(std::span<const char> v, const std::span<const char> w)
+    static bool matches(std::span<const char> v, std::span<const char> w)
     {
         // NB: zip only runs till length of the shortest of v and w, like we'd want
         return std::ranges::all_of(std::views::zip(v, w), [](const auto& pair)
@@ -21,18 +21,18 @@ namespace day04
         });
     }
 
-    static int shortest_substring_for_barcode(std::span<char> barcode)
+    static int shortest_substring_for_barcode(std::span<const char> barcode)
     {
-        for (int n = 1; n < barcode.size(); ++n)
+        for (std::size_t n = 1; n < barcode.size(); ++n)
         {
             // Take some initial slice, we'll then mutate this one with more specific values when comparing the rest
             auto v = std::vector(barcode.begin(), barcode.begin() + n);
 
             bool it_works = true;
-            for (auto i = 1; i <= barcode.size() / n; ++i)
+            for (std::size_t i = n; i < barcode.size(); i += n)
             {
-                const auto max_length = std::min(n, static_cast<int>(barcode.size() - n * i));
-                const auto w = barcode.subspan(n * i, max_length);
+                const auto max_length = std::min(n, barcode.size() - i);
+                const auto w = barcode.subspan(i, max_length);
                 if (not matches(v, w))
                 {
                     it_works = false;
@@ -40,7 +40,8 @@ namespace day04
                 }
 
                 // Update v with the more specific entries (if any) in w
-                for (const auto&& [a, b] : std::views::zip(v, w))
+                // WTF is a forwarding reference? Seems I need to handle both Lvalues and Rvalues (e.g. temporary)
+                for (auto&& [a, b] : std::views::zip(v, w))
                 {
                     if (a == '?' && b != '?')
                     {
