@@ -1,6 +1,7 @@
 #include "solve.h"
 
 #include <algorithm>
+#include <bitset>
 #include <format>
 #include <functional>
 #include <iostream>
@@ -11,6 +12,7 @@
 #include <stdexcept>
 #include <string>
 #include <ranges>
+#include <unordered_set>
 
 namespace day05
 {
@@ -129,7 +131,7 @@ namespace day05
         return std::accumulate(possible_values.begin(), possible_values.end(), 0);
     }
 
-    static void dfs(std::set<int>& possible_values, const std::vector<Operation>& ops, int current_value)
+    static void dfs(std::unordered_set<int>& possible_values, const std::vector<Operation>& ops, int current_value)
     {
         if (possible_values.contains(current_value))
         {
@@ -149,15 +151,42 @@ namespace day05
         }
     }
 
+    static void dfs_bitset(std::bitset<10000>& possible_values, const std::vector<Operation>& ops, int current_value, int& sum)
+    {
+        if (possible_values.test(current_value))
+        {
+            return;
+        }
+
+        possible_values.set(current_value);
+        sum += current_value;
+
+        for (const auto& op : ops)
+        {
+            auto next_value = op(current_value);
+            if (next_value >= 10000)
+            {
+                continue;
+            }
+            dfs_bitset(possible_values, ops, next_value, sum);
+        }
+    }
+
     int Day05Solver::part2(std::string_view input)
     {
 
         auto ops = parse(input);
 
         // DFS, with early exit if we reached a value before
-        std::set<int> possible_values;
-        dfs(possible_values, ops, 0);
+        // std::unordered_set<int> possible_values;  // Lookup in unordered set should be slightly faster, didn't see much difference
+        // dfs(possible_values, ops, 0);
+        //
+        // return std::accumulate(possible_values.begin(), possible_values.end(), 0);
 
-        return std::accumulate(possible_values.begin(), possible_values.end(), 0);
+        // Use a bitset where the bit at index i is set if we reached i in the DFS. Also keep a running sum
+        std::bitset<10000> possible_values;
+        int sum = 0;
+        dfs_bitset(possible_values, ops, 0, sum);
+        return sum;
     }
 }
