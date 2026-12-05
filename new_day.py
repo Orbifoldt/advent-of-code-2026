@@ -53,12 +53,12 @@ namespace {name}
 
 namespace {name}
 {{
-    int part1(std::string_view /*input*/)
+    int part1(std::string_view input)
     {{
         return 0;
     }}
 
-    int part2(std::string_view /*input*/)
+    int part2(std::string_view input)
     {{
         return 0;
     }}
