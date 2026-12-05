@@ -17,7 +17,7 @@ namespace day02
         return (x % modulo + modulo) % modulo;
     }
 
-    int part1(std::string_view input)
+    int Day02Solver::part1(std::string_view input)
     {
         const int mod = 6;
         int current_position = 0;
@@ -42,7 +42,7 @@ namespace day02
         return distance;
     }
 
-    int part2(std::string_view input)
+    int Day02Solver::part2(std::string_view input)
     {
         // To maximize distance traveled, we count occurrences of each color. Start by using up everything of r
         // which moves 6 every time, then next we try v until there's none left, then b, etc. till o.

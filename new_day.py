@@ -25,6 +25,7 @@ def insert_before(content: bytes, marker: str, entry: str) -> bytes:
 
 def create_day(root: Path, day: int) -> None:
     name = f"day{day:02d}"
+    solver_class = f"Day{day:02d}Solver"
     day_dir = root / "src" / name
     input_path = root / "inputs" / f"{name}.txt"
     test_path = root / "tests" / f"{name}_tests.cpp"
@@ -40,10 +41,16 @@ def create_day(root: Path, day: int) -> None:
 
 #include <string_view>
 
+#include "common/solver.h"
+
 namespace {name}
 {{
-    int part1(std::string_view input);
-    int part2(std::string_view input);
+    class {solver_class} : public Solver
+    {{
+    public:
+        int part1(std::string_view input) override;
+        int part2(std::string_view input) override;
+    }};
 }} // {name}
 
 #endif // {guard}
@@ -53,12 +60,12 @@ namespace {name}
 
 namespace {name}
 {{
-    int part1(std::string_view input)
+    int {solver_class}::part1(std::string_view input)
     {{
         return 0;
     }}
 
-    int part2(std::string_view input)
+    int {solver_class}::part2(std::string_view input)
     {{
         return 0;
     }}
@@ -71,11 +78,15 @@ namespace {name}
 
 TEST(Day{day:02d}, Part1Example)
 {{
+    // {name}::{solver_class} solver;
+    // EXPECT_EQ(solver.part1(input), expected);
     GTEST_SKIP() << "Add the Part 1 example input and expected answer.";
 }}
 
 TEST(Day{day:02d}, Part2Example)
 {{
+    // {name}::{solver_class} solver;
+    // EXPECT_EQ(solver.part2(input), expected);
     GTEST_SKIP() << "Add the Part 2 example input and expected answer.";
 }}
 """,
@@ -89,8 +100,7 @@ TEST(Day{day:02d}, Part2Example)
             ("// <<Add new day includes above this line>>", f'#include "{name}/solve.h"'),
             ("    // <<Add new day cases above this line>>", f"""\
     case {day}:
-        std::cout << "Part 1: " << {name}::part1(input) << '\\n';
-        std::cout << "Part 2: " << {name}::part2(input) << '\\n';
+        solver = std::make_unique<{name}::{solver_class}>();
         break;"""),
         ],
     }

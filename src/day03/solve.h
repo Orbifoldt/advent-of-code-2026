@@ -3,10 +3,16 @@
 
 #include <string_view>
 
+#include "common/solver.h"
+
 namespace day03
 {
-    int part1(std::string_view input);
-    int part2(std::string_view input);
+    class Day03Solver : public Solver
+    {
+    public:
+        int part1(std::string_view input) override;
+        int part2(std::string_view input) override;
+    };
 } // day03
 
 #endif // AOC2026_CPP_DAY03_SOLVE_H

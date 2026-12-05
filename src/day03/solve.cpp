@@ -35,7 +35,7 @@ namespace day03
         return coords;
     }
 
-    int part1(std::string_view input)
+    int Day03Solver::part1(std::string_view input)
     {
         auto coords = get_coordinates(input);
         int square_count = 0;
@@ -67,7 +67,7 @@ namespace day03
         return square_count;
     }
 
-    int part2(std::string_view input)
+    int Day03Solver::part2(std::string_view input)
     {
         // TODO: to optimze this we should put the coordinates in a hashmap for quick lookup
         auto coords = get_coordinates(input);
