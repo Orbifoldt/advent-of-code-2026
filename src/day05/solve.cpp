@@ -18,35 +18,33 @@ namespace day05
 {
     using Operation = std::function<int(int)>;
 
-    Operation appendOp(int digit)
+    static Operation appendOp(int digit)
     {
-        // if (digit < 0 || digit > 9)
-        //     throw std::invalid_argument("digit must be between 0 and 9");
-        return [digit](int value) -> int
+        return [digit](const int value) -> int
         {
             return value * 10 + digit;
         };
     }
 
-    Operation multiplyOp(int multiplier)
+    static Operation multiplyOp(int multiplier)
     {
-        return [multiplier](int value) -> int
+        return [multiplier](const int value) -> int
         {
             return value * multiplier;
         };
     }
 
-    Operation divisionOp(int divisor)
+    static Operation divisionOp(int divisor)
     {
-        return [divisor](int value) -> int
+        return [divisor](const int value) -> int
         {
             return value / divisor;
         };
     }
 
-    Operation replaceOp(char digit, char replaceWith)
+    static Operation replaceOp(char digit, char replaceWith)
     {
-        return [digit, replaceWith](int value) -> int
+        return [digit, replaceWith](const int value) -> int
         {
             auto str = std::to_string(value);
             std::ranges::replace(str, digit, replaceWith);
@@ -56,7 +54,7 @@ namespace day05
 
     inline const Operation octalOp = [](int value) -> int
     {
-        std::string octal_repr = std::format("{:o}", value);
+        const std::string octal_repr = std::format("{:o}", value);
         return std::stoi(octal_repr);
     };
 
@@ -73,7 +71,7 @@ namespace day05
     const std::regex OCTAL(R"~(\[oct\])~");
     const std::regex BACKSPACE(R"~(\[bksp\])~");
 
-    Operation parse_operation(const std::string& input)
+    static Operation parse_operation(const std::string& input)
     {
         std::smatch match;
         if (std::regex_search(input, match, APPEND))
@@ -131,7 +129,7 @@ namespace day05
         return std::accumulate(possible_values.begin(), possible_values.end(), 0);
     }
 
-    static void dfs(std::unordered_set<int>& possible_values, const std::vector<Operation>& ops, int current_value)
+    static void dfs(std::unordered_set<int>& possible_values, const std::vector<Operation>& ops, const int current_value)
     {
         if (possible_values.contains(current_value))
         {
@@ -151,7 +149,7 @@ namespace day05
         }
     }
 
-    static void dfs_bitset(std::bitset<10000>& possible_values, const std::vector<Operation>& ops, int current_value, int& sum)
+    static void dfs_bitset(std::bitset<10000>& possible_values, const std::vector<Operation>& ops, const int current_value, int& sum)
     {
         if (possible_values.test(current_value))
         {
