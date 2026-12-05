@@ -17,6 +17,7 @@ find_package(GTest CONFIG REQUIRED)
 add_library(aoc2026_lib
         src/common/input.cpp
         src/day01/solve.cpp
+        # <<Add new day solvers above this line>>
 )
 
 target_include_directories(aoc2026_lib
@@ -41,6 +42,7 @@ enable_testing()
 add_executable(aoc2026_tests
         tests/test_main.cpp
         tests/day01_tests.cpp
+        # <<Add new day tests above this line>>
 )
 
 target_link_libraries(aoc2026_tests

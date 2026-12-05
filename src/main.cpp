@@ -5,6 +5,7 @@
 
 #include "common/input.h"
 #include "day01/solve.h"
+// <<Add new day includes above this line>>
 
 int main(int argc, char** argv)
 {
@@ -22,6 +23,7 @@ int main(int argc, char** argv)
         std::cout << "Part 1: " << day01::part1(input) << '\n';
         std::cout << "Part 2: " << day01::part2(input) << '\n';
         break;
+    // <<Add new day cases above this line>>
     default:
         std::cerr << "Day not implemented\n";
         return 1;

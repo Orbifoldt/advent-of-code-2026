@@ -1,4 +1,10 @@
-This project is me learning C++. I'm using C++23, Conan, CMake and Visual Studio MSVC
+This project is me learning C++. I'm using C++23, Conan, CMake and Visual Studio MSVC. Not using any AI coding tools for writing code, just some intermittent chat to ask about C++ as a language.
+
+# Add a puzzle day
+
+Run `python new_day.py 2` (only vibe-coded part of this repo) to create `src/day02/solve.h`, `src/day02/solve.cpp`, `inputs/day02.txt`, and
+`tests/day02_tests.cpp`, then registers the solver and tests with CMake and adds
+day 2 to the executable's dispatch. 
 
 # Build and run
 
