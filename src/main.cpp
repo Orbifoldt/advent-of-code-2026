@@ -10,6 +10,7 @@
 #include "day02/solve.h"
 #include "day03/solve.h"
 #include "day04/solve.h"
+#include "day05/solve.h"
 // <<Add new day includes above this line>>
 
 int main(const int argc, char** argv)
@@ -36,6 +37,9 @@ int main(const int argc, char** argv)
         break;
     case 4:
         solver = std::make_unique<day04::Day04Solver>();
+        break;
+    case 5:
+        solver = std::make_unique<day05::Day05Solver>();
         break;
     // <<Add new day cases above this line>>
     default:
