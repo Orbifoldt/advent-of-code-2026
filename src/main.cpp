@@ -1,7 +1,9 @@
 
+#include <chrono>
 #include <iostream>
 #include <print>
 #include <string>
+#include <memory>
 
 #include "common/input.h"
 #include "day01/solve.h"
@@ -19,11 +21,14 @@ int main(int argc, char** argv)
     std::println("Solution for day {}", day_number);
     std::string input = read_input(day_number);
 
+    auto t1 = std::chrono::high_resolution_clock::now();
+    std::unique_ptr<Solver> solver;
     switch (day_number)
     {
     case 1:
-        std::cout << "Part 1: " << day01::part1(input) << '\n';
-        std::cout << "Part 2: " << day01::part2(input) << '\n';
+        solver = std::make_unique<day01::Day01Solver>();
+        std::cout << "Part 1: " << solver->part1(input) << '\n';
+        std::cout << "Part 2: " << solver->part2(input) << '\n';
         break;
     case 2:
         std::cout << "Part 1: " << day02::part1(input) << '\n';
@@ -39,5 +44,7 @@ int main(int argc, char** argv)
         return 1;
     }
 
+    std::chrono::duration<double, std::milli> ms_double = std::chrono::high_resolution_clock::now() - t1;
+    std::cout << "Execution time: " << ms_double.count() << "ms\n";
     return 0;
 }

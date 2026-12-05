@@ -19,6 +19,7 @@ add_library(aoc2026_lib
         src/day01/solve.cpp
         src/day02/solve.cpp
         src/day03/solve.cpp
+        src/common/solver.h
         # <<Add new day solvers above this line>>
 )
 

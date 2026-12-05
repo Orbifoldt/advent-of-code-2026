@@ -34,14 +34,14 @@ namespace day01
         return sorted;
     }
 
-    int part1(std::string_view input)
+    int Day01Solver::part1(std::string_view input)
     {
         const std::vector<std::pair<int, int>> sorted = sort_into_frequency_pairs(input);
         const int answer = sorted[0].first * sorted[1].first * sorted[2].first;
         return answer;
     }
 
-    int part2(std::string_view input)
+    int Day01Solver::part2(std::string_view input)
     {
         const std::vector<std::pair<int, int>> sorted = sort_into_frequency_pairs(input);
         const int answer = sorted.end()[-1].first * sorted.end()[-2].first * sorted.end()[-3].first;
