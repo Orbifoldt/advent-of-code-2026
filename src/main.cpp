@@ -6,6 +6,7 @@
 #include "common/input.h"
 #include "day01/solve.h"
 #include "day02/solve.h"
+#include "day03/solve.h"
 // <<Add new day includes above this line>>
 
 int main(int argc, char** argv)
@@ -27,6 +28,10 @@ int main(int argc, char** argv)
     case 2:
         std::cout << "Part 1: " << day02::part1(input) << '\n';
         std::cout << "Part 2: " << day02::part2(input) << '\n';
+        break;
+    case 3:
+        std::cout << "Part 1: " << day03::part1(input) << '\n';
+        std::cout << "Part 2: " << day03::part2(input) << '\n';
         break;
     // <<Add new day cases above this line>>
     default:
