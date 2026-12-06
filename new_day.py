@@ -98,10 +98,7 @@ TEST(Day{day:02d}, Part2Example)
         ],
         root / "src" / "main.cpp": [
             ("// <<Add new day includes above this line>>", f'#include "{name}/solve.h"'),
-            ("    // <<Add new day cases above this line>>", f"""\
-    case {day}:
-        solver = std::make_unique<{name}::{solver_class}>();
-        break;"""),
+            ("    // <<Add new day solvers above this line>>", f"    solvers[{day}] = std::make_unique<{name}::{solver_class}>();"),
         ],
     }
     updates = {}
