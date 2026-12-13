@@ -112,7 +112,7 @@ namespace day05
     }
 
 
-    int Day05Solver::part1(std::string_view input)
+    Solver::Solution Day05Solver::part1(std::string_view input)
     {
         auto ops = parse(input);
 
@@ -170,7 +170,7 @@ namespace day05
         }
     }
 
-    int Day05Solver::part2(std::string_view input)
+    Solver::Solution Day05Solver::part2(std::string_view input)
     {
 
         auto ops = parse(input);

@@ -27,7 +27,7 @@ TEST(Day01, Part1Example) {
 )";
 
     day01::Day01Solver solver;
-    EXPECT_EQ(solver.part1(input), 186276);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{186276});
 }
 
 
@@ -57,7 +57,7 @@ TEST(Day01, Part2Example) {
 )";
 
     day01::Day01Solver solver;
-    int answer = solver.part2(input);
-    EXPECT_EQ(answer, 193050);
+    const auto answer = solver.part2(input);
+    EXPECT_EQ(answer, Solver::Solution{193050});
 }
 

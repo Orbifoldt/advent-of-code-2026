@@ -10,8 +10,8 @@ namespace day02
     class Day02Solver : public Solver
     {
     public:
-        int part1(std::string_view input) override;
-        int part2(std::string_view input) override;
+        Solution part1(std::string_view input) override;
+        Solution part2(std::string_view input) override;
     };
 } // day02
 

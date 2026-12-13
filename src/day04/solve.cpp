@@ -57,7 +57,7 @@ namespace day04
         return barcode.size();
     }
 
-    int Day04Solver::part1(const std::string_view input)
+    Solver::Solution Day04Solver::part1(const std::string_view input)
     {
         std::istringstream iss(std::string(input), std::ios_base::in);
         int sum = 0;
@@ -72,7 +72,7 @@ namespace day04
         return sum;
     }
 
-    int Day04Solver::part2(std::string_view input)
+    Solver::Solution Day04Solver::part2(std::string_view input)
     {
         auto copy_input = std::string(input);
         std::erase(copy_input, '\n');

@@ -5,42 +5,42 @@ TEST(Day04, Part1Example1)
 {
     day04::Day04Solver solver;
     const std::string input = "o??v???y\n";
-    EXPECT_EQ(solver.part1(input), 5);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{5});
 }
 
 TEST(Day04, Part1Example2)
 {
     day04::Day04Solver solver;
     const std::string input = "???";
-    EXPECT_EQ(solver.part1(input), 1);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{1});
 }
 
 TEST(Day04, Part1Example3)
 {
     day04::Day04Solver solver;
     const std::string input = "??bg?v??";
-    EXPECT_EQ(solver.part1(input), 4);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{4});
 }
 
 TEST(Day04, Part1Bug1)
 {
     day04::Day04Solver solver;
     const std::string input = "grr";
-    EXPECT_EQ(solver.part1(input), 3);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{3});
 }
 
 TEST(Day04, Part1Bug2)
 {
     day04::Day04Solver solver;
     const std::string input = "yb?r?";
-    EXPECT_EQ(solver.part1(input), 4);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{4});
 }
 
 TEST(Day04, Part1Bug3)
 {
     day04::Day04Solver solver;
     const std::string input = "vyv?v?r";
-    EXPECT_EQ(solver.part1(input), 7);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{7});
 }
 
 TEST(Day04, Part1Example)
@@ -54,7 +54,7 @@ o??v???y
 ??b?????
 ???
 )";
-    EXPECT_EQ(solver.part1(input), 16);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{16});
 }
 
 
@@ -77,5 +77,5 @@ b?g??
 ?????
 ?r??v?r
 )";
-    EXPECT_EQ(solver.part2(input), 16);
+    EXPECT_EQ(solver.part2(input), Solver::Solution{16});
 }

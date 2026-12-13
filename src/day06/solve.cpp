@@ -74,7 +74,7 @@ namespace day06
         return dist_map;
     }
 
-    int Day06Solver::part1(std::string_view input)
+    Solver::Solution Day06Solver::part1(std::string_view input)
     {
         const auto graph = parse_graph(input);
 
@@ -109,7 +109,7 @@ namespace day06
         return center->first;
     }
 
-    int Day06Solver::part2(std::string_view input)
+    Solver::Solution Day06Solver::part2(std::string_view input)
     {
         return 0;
     }

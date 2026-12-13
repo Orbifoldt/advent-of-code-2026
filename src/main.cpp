@@ -4,6 +4,7 @@
 #include <print>
 #include <string>
 #include <string_view>
+#include <variant>
 #include <vector>
 
 #include "common/input.h"
@@ -13,7 +14,13 @@
 #include "day04/solve.h"
 #include "day05/solve.h"
 #include "day06/solve.h"
+#include "day07/solve.h"
 // <<Add new day includes above this line>>
+
+static void print_result(const Solver::Solution& result)
+{
+    std::visit([](const auto& value) { std::cout << value << '\n'; }, result);
+}
 
 static void run_day(int day_number, Solver& solver)
 {
@@ -21,11 +28,13 @@ static void run_day(int day_number, Solver& solver)
     const std::string input = read_input(day_number);
 
     auto t = std::chrono::high_resolution_clock::now();
-    std::cout << "Part 1: " << solver.part1(input) << '\n';
+    std::cout << "Part 1: ";
+    print_result(solver.part1(input));
     std::chrono::duration<double, std::milli> duration = std::chrono::high_resolution_clock::now() - t;
     std::cout << " >> Execution time: " << duration.count() << "ms\n";
     t = std::chrono::high_resolution_clock::now();
-    std::cout << "\nPart 2: " << solver.part2(input) << '\n';
+    std::cout << "\nPart 2: ";
+    print_result(solver.part2(input));
     duration = std::chrono::high_resolution_clock::now() - t;
     std::cout << " >> Execution time: " << duration.count() << "ms\n\n";
 }
@@ -46,6 +55,7 @@ int main(const int argc, char** argv)
     solvers[4] = std::make_unique<day04::Day04Solver>();
     solvers[5] = std::make_unique<day05::Day05Solver>();
     solvers[6] = std::make_unique<day06::Day06Solver>();
+    solvers[7] = std::make_unique<day07::Day07Solver>();
     // <<Add new day solvers above this line>>
 
     if (day_arg == "all")

@@ -36,7 +36,7 @@ namespace day03
         return coords;
     }
 
-    int Day03Solver::part1(std::string_view input)
+    Solver::Solution Day03Solver::part1(std::string_view input)
     {
         auto coords = get_coordinates(input);
         int square_count = 0;
@@ -68,7 +68,7 @@ namespace day03
         return square_count;
     }
 
-    int Day03Solver::part2(std::string_view input)
+    Solver::Solution Day03Solver::part2(std::string_view input)
     {
         auto coords = get_coordinates(input);
         int square_count = 0;

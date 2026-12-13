@@ -13,12 +13,12 @@ TEST(Day06, Part1Example)
 3-1
 8-3
 )";
-    EXPECT_EQ(solver.part1(input), 6);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{6});
 }
 
 TEST(Day06, Part2Example)
 {
     // day06::Day06Solver solver;
-    // EXPECT_EQ(solver.part2(input), expected);
+    // EXPECT_EQ(solver.part2(input), Solver::Result{expected});
     GTEST_SKIP() << "Add the Part 2 example input and expected answer.";
 }

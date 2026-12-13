@@ -12,7 +12,7 @@ TEST(Day03, Part1Example)
 )";
 
     day03::Day03Solver solver;
-    EXPECT_EQ(solver.part1(input), 5);
+    EXPECT_EQ(solver.part1(input), Solver::Solution{5});
 }
 
 TEST(Day03, Part2Example)
@@ -26,7 +26,7 @@ TEST(Day03, Part2Example)
 )";
 
     day03::Day03Solver solver;
-    EXPECT_EQ(solver.part2(input), 6);
+    EXPECT_EQ(solver.part2(input), Solver::Solution{6});
 }
 
 TEST(Day03, Part2Example2)
@@ -42,5 +42,5 @@ TEST(Day03, Part2Example2)
 )";
 
     day03::Day03Solver solver;
-    EXPECT_EQ(solver.part2(input), 196);
+    EXPECT_EQ(solver.part2(input), Solver::Solution{196});
 }
