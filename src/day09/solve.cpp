@@ -185,7 +185,8 @@ namespace day09
         return std::to_string(get_total_cost(grid));
     }
 
-    const static std::array POTENTIAL_CONNECTIONS = {
+
+    constexpr static std::array POTENTIAL_CONNECTIONS = {
         Part::NE,
         Part::SE,
         Part::SW,
@@ -194,12 +195,53 @@ namespace day09
         Part::HORIZONTAL
     };
 
-    static std::vector<Part> potential_options(const std::vector<std::vector<Part>>& grid, const int x, const int y)
+    struct Options
     {
-        // const auto value = grid[y][x];
-        // if (value != Part::DAMAGED)
-        //     return value;
+        // Suggested by ChatGPT, use a struct and lookup table to speed up the option calculations
+        std::array<Part, 6> values;
+        std::uint8_t count = 0;
 
+        constexpr void push_back(Part part)
+        {
+            values[count++] = part;
+        }
+
+        bool empty() const { return count == 0; }
+        auto size() const { return count; }
+
+        Part operator[](int i) const { return values[i]; }
+
+        auto begin() const { return values.begin(); }
+        auto end() const { return values.begin() + count; }
+    };
+
+    static constexpr Options determine_options(unsigned connections, unsigned blocks)
+    {
+        Options options{};
+        for (const auto conn : POTENTIAL_CONNECTIONS)
+        {
+            // Check all connections for which both connections and blocks are consistent
+            if (const auto mask = static_cast<unsigned>(conn);
+                // full overlap for connections     && no overlap with blocking parts
+                (mask & connections) == connections && (mask & blocks) == 0
+            )
+                options.push_back(conn);
+        }
+
+        return options;
+    }
+
+    constexpr static auto OPTIONS_LOOKUP = []
+    {
+        std::array<Options, 256> table{};
+        for (unsigned i = 0; i < table.size(); ++i)
+            table[i] = determine_options(i >> 4, i & 0b1111);
+
+        return table;
+    }();
+
+    static Options potential_options(const std::vector<std::vector<Part>>& grid, const int x, const int y)
+    {
         const std::array neighbors = {
             get_value(grid, x, y - 1), // n
             get_value(grid, x + 1, y), // e
@@ -231,15 +273,7 @@ namespace day09
                 blocks |= bit;
         }
 
-        std::vector<Part> options;
-        for (const auto conn : POTENTIAL_CONNECTIONS)
-            // Check all connections for which both connections and blocks are consistent
-            if (const auto mask = static_cast<unsigned>(conn);
-                // full overlap for connections       &&   no overlap with blocking parts
-                ((mask & connections) == connections) && ((mask & blocks) == 0)
-            )
-                options.push_back(conn);
-        return options;
+        return OPTIONS_LOOKUP[(connections << 4) | blocks];
     }
 
     constexpr std::array<std::pair<int, int>, 4> DIRECTIONS = {{
@@ -256,7 +290,7 @@ namespace day09
         int cur_x = x;
         int cur_y = y;
         int length = 0;
-        int outgoing_direction = -1;  // index in [N, E, S, W]
+        int outgoing_direction = -1; // index in [N, E, S, W]
 
         while (true)
         {
@@ -286,7 +320,7 @@ namespace day09
             ++length;
 
             if (cur_x == x && cur_y == y)
-                break;  // We hit a loop
+                break; // We hit a loop
         }
 
         // Verify that the loop closes correctly
@@ -297,7 +331,7 @@ namespace day09
         return closed_correctly && length < max_length;
     }
 
-    static bool fill_forced_connections_part2(std::vector<std::vector<Part>>& grid,const int max_length)
+    static bool fill_forced_connections_part2(std::vector<std::vector<Part>>& grid, const int max_length)
     {
         // Fill in all forced connections as before, but also check open/DAMAGED positions still have consistent options
         const auto w = grid[0].size();
@@ -312,6 +346,7 @@ namespace day09
                 for (int x = 0; x < w; ++x)
                 {
                     if (grid[y][x] != Part::DAMAGED)
+                        // This was a 20x speed up I found (my own mistake, but w/e)
                         continue;
 
                     const auto options = potential_options(grid, x, y);
@@ -333,7 +368,7 @@ namespace day09
         return true;
     }
 
-    static bool populate_grid( std::vector<std::vector<Part>>& grid, const int max_length)
+    static bool populate_grid(std::vector<std::vector<Part>>& grid, const int max_length)
     {
         const bool all_consistent = fill_forced_connections_part2(grid, max_length);
         if (!all_consistent)
@@ -353,12 +388,11 @@ namespace day09
                     if (is_smaller_loop(copy_grid, x, y, max_length))
                         continue;
 
-                    if (populate_grid(copy_grid, max_length))  // RECURSION
+                    if (populate_grid(copy_grid, max_length)) // RECURSION
                     {
                         grid = std::move(copy_grid);
                         return true;
                     }
-
                 }
                 return false;
             }
@@ -371,7 +405,6 @@ namespace day09
 
         return false;
     }
-
 
 
     Solver::Solution Day09Solver::part2(std::string_view input)
