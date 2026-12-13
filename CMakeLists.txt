@@ -11,6 +11,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Dependencies
 find_package(fmt CONFIG REQUIRED)
+find_package(Z3 REQUIRED)
 find_package(GTest CONFIG REQUIRED)
 
 # Shared application library
@@ -30,6 +31,10 @@ add_library(aoc2026_lib
 target_include_directories(aoc2026_lib
         PUBLIC
         ${PROJECT_SOURCE_DIR}/src
+)
+target_link_libraries(aoc2026_lib
+        PRIVATE
+        z3::libz3
 )
 
 # Main application
