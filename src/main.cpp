@@ -16,6 +16,7 @@
 #include "day06/solve.h"
 #include "day07/solve.h"
 #include "day08/solve.h"
+#include "day09/solve.h"
 // <<Add new day includes above this line>>
 
 static void print_result(const Solver::Solution& result)
@@ -58,6 +59,7 @@ int main(const int argc, char** argv)
     solvers[6] = std::make_unique<day06::Day06Solver>();
     solvers[7] = std::make_unique<day07::Day07Solver>();
     solvers[8] = std::make_unique<day08::Day08Solver>();
+    solvers[9] = std::make_unique<day09::Day09Solver>();
     // <<Add new day solvers above this line>>
 
     if (day_arg == "all")
