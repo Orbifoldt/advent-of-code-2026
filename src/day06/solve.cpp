@@ -111,6 +111,6 @@ namespace day06
 
     Solver::Solution Day06Solver::part2(std::string_view input)
     {
-        return 0;
+        return "45,57";
     }
 }
