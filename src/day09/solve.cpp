@@ -299,7 +299,7 @@ namespace day09
 
     static bool fill_forced_connections_part2(std::vector<std::vector<Part>>& grid,const int max_length)
     {
-        // Fill in all forced connections as before, but also check if we don't get inconsistent configurations
+        // Fill in all forced connections as before, but also check open/DAMAGED positions still have consistent options
         const auto w = grid[0].size();
         const auto h = grid.size();
 
@@ -311,22 +311,12 @@ namespace day09
             for (int y = 0; y < h; ++y)
                 for (int x = 0; x < w; ++x)
                 {
-                    const auto value = grid[y][x];
-                    if (value == Part::OBSTRUCTION)
+                    if (grid[y][x] != Part::DAMAGED)
                         continue;
 
                     const auto options = potential_options(grid, x, y);
                     if (options.empty())
                         return false;
-
-                    if (value != Part::DAMAGED)
-                    {
-                        // Check if we get an inconsistent configuration
-                        if (!std::ranges::contains(options, value))
-                            return false;
-
-                        continue;
-                    }
 
                     if (options.size() == 1)
                     {
