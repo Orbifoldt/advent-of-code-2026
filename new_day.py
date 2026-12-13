@@ -48,8 +48,8 @@ namespace {name}
     class {solver_class} : public Solver
     {{
     public:
-        Result part1(std::string_view input) override;
-        Result part2(std::string_view input) override;
+        Solution part1(std::string_view input) override;
+        Solution part2(std::string_view input) override;
     }};
 }} // {name}
 
@@ -60,12 +60,12 @@ namespace {name}
 
 namespace {name}
 {{
-    Solver::Result {solver_class}::part1(std::string_view input)
+    Solver::Solution {solver_class}::part1(std::string_view input)
     {{
         return 0;
     }}
 
-    Solver::Result {solver_class}::part2(std::string_view input)
+    Solver::Solution {solver_class}::part2(std::string_view input)
     {{
         return 0;
     }}
@@ -79,14 +79,14 @@ namespace {name}
 TEST(Day{day:02d}, Part1Example)
 {{
     // {name}::{solver_class} solver;
-    // EXPECT_EQ(solver.part1(input), Solver::Result{{expected}});
+    // EXPECT_EQ(solver.part1(input), Solver::Solution{{expected}});
     GTEST_SKIP() << "Add the Part 1 example input and expected answer.";
 }}
 
 TEST(Day{day:02d}, Part2Example)
 {{
     // {name}::{solver_class} solver;
-    // EXPECT_EQ(solver.part2(input), Solver::Result{{expected}});
+    // EXPECT_EQ(solver.part2(input), Solver::Solution{{expected}});
     GTEST_SKIP() << "Add the Part 2 example input and expected answer.";
 }}
 """,

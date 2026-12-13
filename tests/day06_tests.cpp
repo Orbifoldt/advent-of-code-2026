@@ -19,6 +19,6 @@ TEST(Day06, Part1Example)
 TEST(Day06, Part2Example)
 {
     // day06::Day06Solver solver;
-    // EXPECT_EQ(solver.part2(input), Solver::Result{expected});
+    // EXPECT_EQ(solver.part2(input), Solver::Solution{expected});
     GTEST_SKIP() << "Add the Part 2 example input and expected answer.";
 }
