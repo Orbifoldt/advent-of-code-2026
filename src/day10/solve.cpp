@@ -286,6 +286,7 @@ namespace day10
                 | std::ranges::to<std::vector>();
             if (group.empty())
                 continue;
+
             product *= solve_mazes_pt2(group);
         }
         return std::to_string(product);
