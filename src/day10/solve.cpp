@@ -98,19 +98,21 @@ namespace day10
                 return maze.paths.contains(pos);
             });
     }
+
     constexpr int INF = std::numeric_limits<int>::max();
 
-    static int solve_maze_with_dijkstra(RobotMaze& maze)
+    static auto solve_maze_with_dijkstra(const RobotMaze& maze, Point start,
+                                         const std::optional<Point>& end = std::nullopt)
     {
         // Dijkstra's
         std::map<Point, int> distances;
         for (auto p : maze.paths)
             distances[p] = INF;
-        using Entry = std::pair<int, Point>;
+        using Entry = std::tuple<int, Point>;
         std::priority_queue<Entry, std::vector<Entry>, std::greater<>> queue; // default comparator (lexicographical)
 
-        distances[maze.start] = 0;
-        queue.emplace(0, maze.start);
+        distances[start] = 0;
+        queue.emplace(0, start);
 
         while (!queue.empty())
         {
@@ -120,7 +122,7 @@ namespace day10
             if (distance > distances[current])
                 continue;
 
-            if (current == maze.end)
+            if (end && current == *end)
                 break;
 
             int next_dist = distance + 1;
@@ -134,7 +136,7 @@ namespace day10
             }
         }
 
-        return distances[maze.end];
+        return distances;
     }
 
     static long long solve_mazes_pt1(const std::vector<RobotMaze>& mazes, int group_id)
@@ -144,7 +146,7 @@ namespace day10
         {
             if (maze.group_id != group_id)
                 continue;
-            sum += solve_maze_with_dijkstra(maze);
+            sum += solve_maze_with_dijkstra(maze, maze.start, maze.end)[maze.end];
         }
         if (sum == 0)
             return 1; // since we need to take a product later on
@@ -167,7 +169,7 @@ namespace day10
         }
 
         std::cout << "Max x: " << max_x << '\n'
-                  << "Max y: " << max_y << '\n';
+            << "Max y: " << max_y << '\n';
 
         long long product = 1;
         for (int i = 0; i < 5; i++) // manually checked there's no more than 5 groups
@@ -181,7 +183,7 @@ namespace day10
     static std::vector<std::vector<Point>> next_positions_pt2(auto&& mazes, const std::vector<Point>& current)
     {
         std::vector<std::vector<Point>> next_positions;
-        for ( auto& [dx, dy] : DIRECTIONS)
+        for (auto& [dx, dy] : DIRECTIONS)
         {
             std::vector<Point> next_pos_per_maze;
             bool none_moved = true;
@@ -192,29 +194,42 @@ namespace day10
                 {
                     none_moved = false;
                     next_pos_per_maze.push_back(next);
-                } else
+                }
+                else
                 {
                     next_pos_per_maze.push_back(pos);
                 }
             }
             if (!none_moved)
                 next_positions.push_back(std::move(next_pos_per_maze));
-
         }
         return next_positions;
     }
 
 
-
     static long long solve_mazes_pt2(auto&& mazes) // auto&& magic for l/r-values
     {
+        // A* = Dijkstra + heuristic (i.e. queue-prio f = g + h, where g distance traveled, h heuristic)
+        // As heuristic distance to start we can take the distances traveled as if starting at end
         auto num_mazes = mazes.size();
+        std::vector<std::map<Point, int>> remaining_distances;
+        remaining_distances.reserve(num_mazes);
+        for (auto& maze : mazes)
+            remaining_distances.push_back(solve_maze_with_dijkstra(maze, maze.end));
 
-        // Dijkstra's
+        // But then for the product of mazes we need to combine them all, so we take max over all mazes of current state
         using State = std::vector<Point>;
+        auto heuristic = [&](const State& state)
+        {
+            int h = 0;
+            for (std::size_t i = 0; i < num_mazes; i++)
+                h = std::max(h, remaining_distances[i].at(state[i]));
+            return h;
+        };
+
         std::map<State, int> distances; // we'll use try_emplace with default
 
-        using Entry = std::pair<int, State>;
+        using Entry = std::tuple<int, int, State>;
         std::priority_queue<Entry, std::vector<Entry>, std::greater<>> queue; // default comparator (lexicographical)
 
         State start(num_mazes);
@@ -226,11 +241,11 @@ namespace day10
         }
 
         distances[start] = 0;
-        queue.emplace(0, start);
+        queue.emplace(heuristic(start), 0, start);
 
         while (!queue.empty())
         {
-            auto [distance, current] = queue.top();
+            auto [prio, distance, current] = queue.top();
             queue.pop();
 
             if (distance > distances[current])
@@ -240,15 +255,20 @@ namespace day10
                 break;
 
             int next_dist = distance + 1;
+            int i = 0;
             for (const auto& next : next_positions_pt2(mazes, current))
             {
-                auto& cur_next_dist = distances.try_emplace(next, INF).first->second;// first is new pair, second is then the distance
+                auto& cur_next_dist = distances.try_emplace(next, INF).first->second;
+                // first is new pair, second is then the distance
 
                 if (next_dist >= cur_next_dist)
                     continue;
 
                 cur_next_dist = next_dist;
-                queue.emplace(next_dist, next);
+
+                auto priority = next_dist + heuristic(next);
+                queue.emplace(priority, next_dist, next);
+                i++;
             }
         }
 
