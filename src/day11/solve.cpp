@@ -163,8 +163,6 @@ namespace day11
 
     static std::optional<Range> intersect(const Range& r1, const Range& r2)
     {
-        auto [a, b] = r1;
-        auto [c, d] = r2;
         auto lower_bound = std::max(r1.first, r2.first);
         auto upper_bound = std::min(r1.second, r2.second);
         if (lower_bound <= upper_bound)
